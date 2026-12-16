@@ -4,7 +4,7 @@
 
 Name: Kerem Acar · Student No: [ADD STUDENT NO] · GitHub: keremacar41  
 Unity version: 6000.6.7f1  
-Figma board: [ADD FIGMA LINK]  
+Figma board: https://www.figma.com/design/OFFy17XEeLSqjh4nLyL58c/Crystal-Catcher---UI-Board?node-id=0-1&p=f&t=R4ZZkhlKuXZGnb6D-0  
 Gameplay video: `Video/Kerem-Acar-Gameplay.mp4`  
 
 ## 1. Concept
