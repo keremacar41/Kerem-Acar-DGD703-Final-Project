@@ -5,6 +5,7 @@
 Name: Kerem Acar · Student No: [ADD STUDENT NO] · GitHub: keremacar41  
 Unity version: 6000.6.7f1  
 Figma board: [ADD FIGMA LINK]  
+Gameplay video: `Video/Kerem-Acar-Gameplay.mp4`  
 
 ## 1. Concept
 Crystal Catcher is a simple 2D arcade catching game set in a purple night valley. I move a glowing catcher left and right along the ground to collect falling crystals while avoiding dark shadow orbs. The game focuses on clean UI/UX, readable HUD feedback, and bouncy menu animations across all six screens.
@@ -44,6 +45,7 @@ Assets/
   Prefabs/    StyledButton, SettingsPanel, Crystal, ShadowOrb
   Audio/      Click, Collect, Hit, Win, Lose, Countdown, Music_Loop
   Plugins/    Demigiant/DOTween
+Video/        Kerem-Acar-Gameplay.mp4
 ```
 
 - Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game
@@ -52,12 +54,12 @@ Assets/
 ## 7. Screen List
 | # | Screen | What's on it | Goes to | Status |
 |---|------------------|------------|----------|----------|
-| 1 | Splash | Game title, crystal icons, progress bar, loading percentage | Main Menu (auto) | In Unity |
-| 2 | Main Menu | Breathing title, best score, Play, Settings, Quit | Game, Settings | Done |
-| 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | In Unity |
-| 4 | Game HUD | Hearts, countdown, timer, crystal goal, score, Pause button | Pause, Game Over / Win | In Unity |
-| 5 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | In Unity |
-| 6 | Game Over / Win | Result title, reason, score count-up, best score, Restart, Menu | Game, Main Menu | In Unity |
+| 1 | Splash | Game title, crystal icons, progress bar, loading percentage | Main Menu (auto) | Done |
+| 2 | Main Menu | Breathing title, best score, Play, Settings, Quit | Game Play, Settings | Done |
+| 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
+| 4 | Game Play | Hearts, countdown, timer, crystal goal, score, Pause button | Pause, Game Over / Win | Done |
+| 5 | Pause | Resume, Settings, Main Menu | Game Play, Settings, Main Menu | Done |
+| 6 | Game Over / Win | Result title, reason, score count-up, best score, Restart, Menu | Game Play, Main Menu | Done |
 
 Status: Planned / Wireframed / In Unity / Done
 
