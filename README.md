@@ -1,2 +1,96 @@
-# Kerem-Acar-DGD703-Final-Project
+# Crystal Catcher
 
+> Catch the falling crystals in a purple night valley and dodge the shadow orbs before time runs out.
+
+Name: Kerem Acar · Student No: [ADD STUDENT NO] · GitHub: keremacar41  
+Unity version: 6000.6.7f1  
+Figma board: [ADD FIGMA LINK]  
+
+## 1. Concept
+Crystal Catcher is a simple 2D arcade catching game set in a purple night valley. I move a glowing catcher left and right along the ground to collect falling crystals while avoiding dark shadow orbs. The game focuses on clean UI/UX, readable HUD feedback, and bouncy menu animations across all six screens.
+
+## 2. Core Mechanic
+- The player: moves the catcher left and right along the bottom of the screen to catch falling crystals (+10 points each) and avoid shadow orbs (-1 life each).
+- Win when: 20 crystals are collected before time or lives run out.
+- Lose when: all 3 lives reach 0, or the 60 second timer runs out.
+
+## 3. Controls
+| Key / Input | Action |
+|---------------|----------|
+| A / D or Left / Right | Move catcher |
+| ESC | Pause or Resume (also closes Settings) |
+| Mouse Click | Interact with UI buttons and controls |
+
+## 4. UI Vision
+- The UI should feel cozy, soft, and a bit bouncy against the dark night valley background.
+- Inspirations: I took clean readable menus from Celeste, the dark calm palette and minimal HUD from Hollow Knight, friendly chunky buttons from Stardew Valley, bouncy button feedback from Fall Guys, clear pause and result overlays from Hades, and corner-anchored HUD layout from Dead Cells.
+- At a glance: lives sit at the top-left, the timer sits top-center and turns pink when under 10 seconds, and the crystal goal plus score sit at the top-right next to the pause button.
+
+## 5. Style Guide
+| Element | Spec |
+|---|---|
+| Font(s) | Lilita One (titles, headers, buttons), Nunito (body, HUD labels) |
+| Colours | #1E1A4D (panels/dark indigo), #8A5CF6 (crystal purple/secondary), #FFC94A (star gold/primary & score), #FF5D8F (orb pink/danger & hearts), #F5F3FF (moon white text) |
+| Button style | Rounded (radius 32 px), 9-sliced, chunky darker bottom lip, white or dark Lilita label |
+| Reference resolution | 1920 x 1080, Match 0.5 |
+
+## 6. Project Structure
+```text
+Assets/
+  Scenes/     Splash, MainMenu, Game
+  Scripts/    Runtime C# scripts + Editor/ generators
+  Art/UI/     Background, rounded 9-slice sprites, icons, catcher
+  Fonts/      LilitaOne, Nunito TTF and TMP SDF assets
+  Prefabs/    StyledButton, SettingsPanel, Crystal, ShadowOrb
+  Audio/      Click, Collect, Hit, Win, Lose, Countdown, Music_Loop
+  Plugins/    Demigiant/DOTween
+```
+
+- Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game
+- Naming: PascalCase, no spaces, no Turkish characters (e.g. `UI_Button_Rounded.png`, `PauseMenu.cs`)
+
+## 7. Screen List
+| # | Screen | What's on it | Goes to | Status |
+|---|------------------|------------|----------|----------|
+| 1 | Splash | Game title, crystal icons, progress bar, loading percentage | Main Menu (auto) | In Unity |
+| 2 | Main Menu | Breathing title, best score, Play, Settings, Quit | Game, Settings | Done |
+| 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | In Unity |
+| 4 | Game HUD | Hearts, countdown, timer, crystal goal, score, Pause button | Pause, Game Over / Win | In Unity |
+| 5 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | In Unity |
+| 6 | Game Over / Win | Result title, reason, score count-up, best score, Restart, Menu | Game, Main Menu | In Unity |
+
+Status: Planned / Wireframed / In Unity / Done
+
+## 8. Juice List
+| # | Where | Effect | Trigger | DOTween | Status |
+|---|----------|---------|-----------|---------------|----------|
+| 1 | Menu and panel buttons | Punch scale on click | Click | DOPunchScale | Done |
+| 2 | Main Menu title | Breathing scale and slight sway | Always (loop) | DOScale + DORotate Yoyo | Done |
+| 3 | All UI buttons | Grow on hover | Pointer enter / exit | DOScale | Done |
+| 4 | Main Menu buttons | Staggered slide and pop in | Scene start | DOLocalMove + DOScale | Done |
+| 5 | Splash bar and logo | Fill bar then punch | Scene start | DOTween.To + DOPunchScale | Done |
+| 6 | Modal panels | Scale in and fade | Open / close | DOScale + DOTween.To | Done |
+| 7 | Score group | Pop scale | Crystal caught | DOPunchScale | Done |
+| 8 | Hearts and GameArea | Heart shrink and screen shake | Shadow orb hit | DOPunchScale + DOShakePosition | Done |
+| 9 | Timer text | Pink pulse | 10 seconds or less left | DOScale loop | Done |
+| 10 | Countdown text | Pop in | Round start | DOScale OutBack | Done |
+| 11 | Final score text | Number count up | Game ends | DOTween.To | Done |
+| 12 | Scene transitions | Black screen fade | LoadScene | DOTween.To alpha | Done |
+
+## 9. Playtest
+(Filled in class on 17 December.)
+- Tester: [name]
+- What confused them:
+- What they liked:
+- What I changed after the test:
+
+## 10. AI Use
+I used Antigravity (AI coding assistant) to help set up the scene builder script, write the C# scripts, generate the simple sprites and sounds with code, and draft this README. I checked and edited the results.
+
+## 11. Credits & Licences
+- Lilita One font by Juan Montoreano (SIL Open Font License 1.1): https://fonts.google.com/specimen/Lilita+One
+- Nunito font by Vernon Adams et al. (SIL Open Font License 1.1): https://fonts.google.com/specimen/Nunito
+- DOTween by Demigiant (free version): https://dotween.demigiant.com/
+- Valley background image (from my Week 9 work, source: [ADD SOURCE])
+- Moodboard reference images in `Docs/Figma/Moodboard/` (Steam store headers, copyright their respective owners, used for reference only and not included in the game build)
+- UI sprites and audio clips generated by me using the Editor scripts in `Assets/Scripts/Editor/`

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <marker id="arrowGold" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#FFC94A"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#8A5CF6"/>
+    </marker>
+    <marker id="arrowPink" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#FF5D8F"/>
+    </marker>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#131036"/>
+  <text x="90" y="95" font-family="Lilita One, Arial Black, sans-serif" font-size="60" font-weight="bold" fill="#FFC94A">CRYSTAL CATCHER - SCREEN FLOW (6 SCREENS)</text>
+
+  <!-- 1. Splash -->
+  <rect x="90" y="230" width="280" height="180" rx="24" fill="#1E1A4D" stroke="#FFC94A" stroke-width="4"/>
+  <text x="230" y="285" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="32" font-weight="bold" fill="#FFC94A">1. SPLASH</text>
+  <text x="230" y="330" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="22" fill="#F5F3FF">Logo + Loading Bar</text>
+  <text x="230" y="365" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#F5F3FF" opacity="0.7">Scene: Splash</text>
+
+  <!-- 2. Main Menu -->
+  <rect x="520" y="230" width="300" height="180" rx="24" fill="#1E1A4D" stroke="#FFC94A" stroke-width="4"/>
+  <text x="670" y="285" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="32" font-weight="bold" fill="#FFC94A">2. MAIN MENU</text>
+  <text x="670" y="330" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="22" fill="#F5F3FF">Title, Play, Settings, Quit</text>
+  <text x="670" y="365" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#F5F3FF" opacity="0.7">Scene: MainMenu</text>
+
+  <!-- 3. Settings -->
+  <rect x="520" y="650" width="300" height="190" rx="24" fill="#1E1A4D" stroke="#8A5CF6" stroke-width="4"/>
+  <text x="670" y="705" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="32" font-weight="bold" fill="#8A5CF6">3. SETTINGS</text>
+  <text x="670" y="750" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="22" fill="#F5F3FF">Volume, Music, Quality</text>
+  <text x="670" y="785" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#F5F3FF" opacity="0.7">Modal Overlay + Back</text>
+
+  <!-- 4. Game HUD -->
+  <rect x="1020" y="230" width="320" height="180" rx="24" fill="#1E1A4D" stroke="#FFC94A" stroke-width="4"/>
+  <text x="1180" y="285" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="32" font-weight="bold" fill="#FFC94A">4. GAME HUD</text>
+  <text x="1180" y="330" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="22" fill="#F5F3FF">Hearts, Timer, Crystals, Pause</text>
+  <text x="1180" y="365" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#F5F3FF" opacity="0.7">Scene: Game</text>
+
+  <!-- 5. Pause -->
+  <rect x="1020" y="650" width="320" height="190" rx="24" fill="#1E1A4D" stroke="#8A5CF6" stroke-width="4"/>
+  <text x="1180" y="705" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="32" font-weight="bold" fill="#8A5CF6">5. PAUSE</text>
+  <text x="1180" y="750" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="22" fill="#F5F3FF">Resume, Settings, Main Menu</text>
+  <text x="1180" y="785" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#F5F3FF" opacity="0.7">Overlay in Game</text>
+
+  <!-- 6. Game Over / Win -->
+  <rect x="1500" y="230" width="330" height="180" rx="24" fill="#1E1A4D" stroke="#FF5D8F" stroke-width="4"/>
+  <text x="1665" y="285" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="30" font-weight="bold" fill="#FF5D8F">6. GAME OVER / WIN</text>
+  <text x="1665" y="330" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="22" fill="#F5F3FF">Result, Score, Restart, Menu</text>
+  <text x="1665" y="365" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#F5F3FF" opacity="0.7">Overlay in Game</text>
+
+  <!-- Arrows -->
+  <!-- Splash -> Main Menu -->
+  <line x1="370" y1="320" x2="510" y2="320" stroke="#FFC94A" stroke-width="4" marker-end="url(#arrowGold)"/>
+  <text x="440" y="300" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#FFC94A">Auto</text>
+
+  <!-- Main Menu -> Game HUD -->
+  <line x1="820" y1="320" x2="1010" y2="320" stroke="#FFC94A" stroke-width="4" marker-end="url(#arrowGold)"/>
+  <text x="915" y="300" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#FFC94A">Play</text>
+
+  <!-- Main Menu <-> Settings -->
+  <line x1="635" y1="410" x2="635" y2="640" stroke="#8A5CF6" stroke-width="4" marker-end="url(#arrowPurple)"/>
+  <text x="580" y="530" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#8A5CF6">Settings</text>
+  <line x1="705" y1="650" x2="705" y2="420" stroke="#8A5CF6" stroke-width="4" marker-end="url(#arrowPurple)"/>
+  <text x="760" y="530" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#8A5CF6">Back</text>
+
+  <!-- Game HUD <-> Pause -->
+  <line x1="1145" y1="410" x2="1145" y2="640" stroke="#8A5CF6" stroke-width="4" marker-end="url(#arrowPurple)"/>
+  <text x="1080" y="530" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#8A5CF6">ESC / Pause</text>
+  <line x1="1215" y1="650" x2="1215" y2="420" stroke="#8A5CF6" stroke-width="4" marker-end="url(#arrowPurple)"/>
+  <text x="1280" y="530" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#8A5CF6">Resume</text>
+
+  <!-- Pause <-> Settings -->
+  <line x1="1020" y1="715" x2="830" y2="715" stroke="#8A5CF6" stroke-width="4" marker-end="url(#arrowPurple)"/>
+  <text x="925" y="698" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#8A5CF6">Settings</text>
+  <line x1="820" y1="780" x2="1010" y2="780" stroke="#8A5CF6" stroke-width="4" marker-end="url(#arrowPurple)"/>
+  <text x="925" y="812" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#8A5CF6">Back</text>
+
+  <!-- Pause -> Main Menu -->
+  <path d="M1180,840 L1180,960 L670,960 L670,890 L440,890 L440,370 L510,370" fill="none" stroke="#FF5D8F" stroke-width="4" marker-end="url(#arrowPink)"/>
+  <text x="925" y="945" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#FF5D8F">Main Menu</text>
+
+  <!-- Game HUD -> Game Over/Win -->
+  <line x1="1340" y1="320" x2="1490" y2="320" stroke="#FF5D8F" stroke-width="4" marker-end="url(#arrowPink)"/>
+  <text x="1415" y="300" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#FF5D8F">Win / Lose</text>
+
+  <!-- Game Over -> Game HUD (Restart) -->
+  <path d="M1600,230 L1600,150 L1180,150 L1180,220" fill="none" stroke="#FFC94A" stroke-width="4" marker-end="url(#arrowGold)"/>
+  <text x="1390" y="135" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#FFC94A">Restart</text>
+
+  <!-- Game Over -> Main Menu -->
+  <path d="M1700,410 L1700,1010 L390,1010 L390,395 L510,395" fill="none" stroke="#FF5D8F" stroke-width="4" marker-end="url(#arrowPink)"/>
+  <text x="1045" y="995" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" fill="#FF5D8F">Main Menu</text>
+</svg>
