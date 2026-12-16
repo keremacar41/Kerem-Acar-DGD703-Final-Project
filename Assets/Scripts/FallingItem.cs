@@ -91,8 +91,9 @@ public class FallingItem : MonoBehaviour
 
     private bool OverlapsPlayer()
     {
-        Rect itemBounds = GetShrunkWorldRect(rectTransform, itemCorners, 0.15f);
-        Rect playerBounds = GetShrunkWorldRect(playerRect, playerCorners, 0.15f);
+        float itemShrink = itemType == ItemType.Crystal ? 0.05f : 0.25f;
+        Rect itemBounds = GetShrunkWorldRect(rectTransform, itemCorners, itemShrink);
+        Rect playerBounds = GetShrunkWorldRect(playerRect, playerCorners, 0.08f);
         return itemBounds.Overlaps(playerBounds);
     }
 
@@ -101,8 +102,16 @@ public class FallingItem : MonoBehaviour
         rt.GetWorldCorners(corners);
         float minX = corners[0].x;
         float minY = corners[0].y;
-        float maxX = corners[2].x;
-        float maxY = corners[2].y;
+        float maxX = corners[0].x;
+        float maxY = corners[0].y;
+        for (int i = 1; i < 4; i++)
+        {
+            if (corners[i].x < minX) minX = corners[i].x;
+            if (corners[i].y < minY) minY = corners[i].y;
+            if (corners[i].x > maxX) maxX = corners[i].x;
+            if (corners[i].y > maxY) maxY = corners[i].y;
+        }
+
         float width = maxX - minX;
         float height = maxY - minY;
         float insetX = width * shrinkRatio * 0.5f;

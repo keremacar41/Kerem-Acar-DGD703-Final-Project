@@ -13,7 +13,7 @@ public class PlayerController : MonoBehaviour
     private RectTransform rectTransform;
     private float lastDirection;
 
-    public RectTransform RectTransform => rectTransform;
+    public RectTransform RectTransform => rectTransform != null ? rectTransform : (rectTransform = GetComponent<RectTransform>());
 
     private void Awake()
     {
