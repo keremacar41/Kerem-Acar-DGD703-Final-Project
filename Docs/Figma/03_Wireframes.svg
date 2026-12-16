@@ -1,81 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <rect width="1920" height="1080" fill="#131036"/>
-  <text x="60" y="75" font-family="Lilita One, Arial Black, sans-serif" font-size="52" font-weight="bold" fill="#FFC94A">CRYSTAL CATCHER - WIREFRAMES (ALL 6 SCREENS)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="2"/>
+  <text x="48" y="64" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="bold" fill="#18181B">Wireframes</text>
+  <line x1="48" y1="84" x2="1152" y2="84" stroke="#E4E4E7" stroke-width="2"/>
 
-  <!-- 1. Splash (top-left) -->
-  <text x="60" y="130" font-family="Nunito, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F5F3FF">1. Splash</text>
-  <rect x="60" y="145" width="560" height="315" rx="14" fill="#1E1A4D" stroke="#8A5CF6" stroke-width="3"/>
-  <rect x="150" y="220" width="380" height="64" rx="10" fill="#2F2A6B" stroke="#FFC94A" stroke-width="2"/>
-  <text x="340" y="260" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="26" fill="#FFC94A">CRYSTAL CATCHER</text>
-  <rect x="170" y="340" width="340" height="22" rx="11" fill="#131036" stroke="#8A5CF6" stroke-width="2"/>
-  <rect x="174" y="344" width="220" height="14" rx="7" fill="#FFC94A"/>
-  <text x="340" y="390" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="18" fill="#F5F3FF">Loading 65%</text>
+  <!-- 1. Splash -->
+  <text x="48" y="126" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#3F3F46">1. Splash</text>
+  <rect x="48" y="138" width="340" height="192" rx="6" fill="#FAFAFA" stroke="#A1A1AA" stroke-width="1.5"/>
+  <rect x="118" y="190" width="200" height="36" rx="4" fill="#E4E4E7" stroke="#71717A" stroke-width="1.5"/>
+  <text x="218" y="213" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#27272A">LOGO</text>
+  <rect x="108" y="256" width="220" height="14" rx="7" fill="#E4E4E7" stroke="#71717A" stroke-width="1.5"/>
+  <rect x="110" y="258" width="130" height="10" rx="5" fill="#A1A1AA"/>
+  <text x="218" y="290" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" fill="#52525B">Loading %</text>
 
-  <!-- 2. Main Menu (top-center) -->
-  <text x="680" y="130" font-family="Nunito, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F5F3FF">2. Main Menu</text>
-  <rect x="680" y="145" width="560" height="315" rx="14" fill="#1E1A4D" stroke="#8A5CF6" stroke-width="3"/>
-  <text x="960" y="210" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="28" fill="#FFC94A">CRYSTAL CATCHER</text>
-  <text x="960" y="242" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="18" fill="#F5F3FF">Best: 0</text>
-  <rect x="860" y="262" width="200" height="44" rx="12" fill="#FFC94A"/>
-  <text x="960" y="291" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="20" fill="#1E1A4D">PLAY</text>
-  <rect x="860" y="318" width="200" height="44" rx="12" fill="#8A5CF6"/>
-  <text x="960" y="347" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="20" fill="#F5F3FF">SETTINGS</text>
-  <rect x="860" y="374" width="200" height="44" rx="12" fill="#FF5D8F"/>
-  <text x="960" y="403" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="20" fill="#F5F3FF">QUIT</text>
+  <!-- 2. Main Menu -->
+  <text x="430" y="126" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#3F3F46">2. Main Menu</text>
+  <rect x="430" y="138" width="340" height="192" rx="6" fill="#FAFAFA" stroke="#A1A1AA" stroke-width="1.5"/>
+  <text x="600" y="176" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#27272A">GAME TITLE</text>
+  <rect x="540" y="198" width="120" height="28" rx="6" fill="#E4E4E7" stroke="#71717A" stroke-width="1.5"/>
+  <text x="600" y="217" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#27272A">Play</text>
+  <rect x="540" y="234" width="120" height="28" rx="6" fill="#E4E4E7" stroke="#71717A" stroke-width="1.5"/>
+  <text x="600" y="253" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#27272A">Settings</text>
+  <rect x="540" y="270" width="120" height="28" rx="6" fill="#E4E4E7" stroke="#71717A" stroke-width="1.5"/>
+  <text x="600" y="289" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#27272A">Quit</text>
 
-  <!-- 3. Settings (top-right) -->
-  <text x="1300" y="130" font-family="Nunito, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F5F3FF">3. Settings</text>
-  <rect x="1300" y="145" width="560" height="315" rx="14" fill="#120F33" stroke="#8A5CF6" stroke-width="3"/>
-  <rect x="1400" y="170" width="360" height="265" rx="18" fill="#1E1A4D" stroke="#8A5CF6" stroke-width="3"/>
-  <text x="1580" y="212" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="24" fill="#FFC94A">SETTINGS</text>
-  <text x="1430" y="255" font-family="Nunito, Arial, sans-serif" font-size="16" fill="#F5F3FF">Volume</text>
-  <rect x="1520" y="242" width="160" height="14" rx="7" fill="#131036"/>
-  <rect x="1520" y="242" width="125" height="14" rx="7" fill="#8A5CF6"/>
-  <circle cx="1645" cy="249" r="10" fill="#FFC94A"/>
-  <text x="1430" y="298" font-family="Nunito, Arial, sans-serif" font-size="16" fill="#F5F3FF">Music</text>
-  <rect x="1520" y="280" width="26" height="26" rx="6" fill="#131036" stroke="#FFC94A" stroke-width="2"/>
-  <text x="1430" y="340" font-family="Nunito, Arial, sans-serif" font-size="16" fill="#F5F3FF">Quality</text>
-  <rect x="1520" y="320" width="190" height="28" rx="8" fill="#131036" stroke="#8A5CF6" stroke-width="1.5"/>
-  <rect x="1510" y="372" width="140" height="40" rx="12" fill="#8A5CF6"/>
-  <text x="1580" y="398" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="18" fill="#F5F3FF">BACK</text>
+  <!-- 3. Settings -->
+  <text x="812" y="126" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#3F3F46">3. Settings</text>
+  <rect x="812" y="138" width="340" height="192" rx="6" fill="#FAFAFA" stroke="#A1A1AA" stroke-width="1.5"/>
+  <rect x="872" y="154" width="220" height="160" rx="8" fill="#FFFFFF" stroke="#71717A" stroke-width="1.5"/>
+  <text x="982" y="178" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#27272A">Settings</text>
+  <text x="890" y="206" font-family="Inter, Arial, sans-serif" font-size="11" fill="#52525B">Volume</text>
+  <line x1="950" y1="202" x2="1065" y2="202" stroke="#71717A" stroke-width="3"/>
+  <circle cx="1025" cy="202" r="6" fill="#52525B"/>
+  <text x="890" y="234" font-family="Inter, Arial, sans-serif" font-size="11" fill="#52525B">Music</text>
+  <rect x="950" y="222" width="16" height="16" rx="3" fill="#E4E4E7" stroke="#71717A" stroke-width="1.5"/>
+  <text x="890" y="262" font-family="Inter, Arial, sans-serif" font-size="11" fill="#52525B">Quality</text>
+  <rect x="950" y="248" width="115" height="20" rx="4" fill="#E4E4E7" stroke="#71717A" stroke-width="1.5"/>
+  <rect x="937" y="280" width="90" height="24" rx="5" fill="#E4E4E7" stroke="#71717A" stroke-width="1.5"/>
+  <text x="982" y="296" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" fill="#27272A">Back</text>
 
-  <!-- 4. Game HUD (bottom-left) -->
-  <text x="60" y="545" font-family="Nunito, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F5F3FF">4. Game HUD</text>
-  <rect x="60" y="560" width="560" height="315" rx="14" fill="#1E1A4D" stroke="#8A5CF6" stroke-width="3"/>
-  <rect x="60" y="560" width="560" height="54" rx="10" fill="#131036"/>
-  <circle cx="95" cy="587" r="12" fill="#FF5D8F"/>
-  <circle cx="125" cy="587" r="12" fill="#FF5D8F"/>
-  <circle cx="155" cy="587" r="12" fill="#FF5D8F"/>
-  <text x="340" y="596" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="24" fill="#F5F3FF">60</text>
-  <text x="515" y="592" text-anchor="end" font-family="Lilita One, Arial Black, sans-serif" font-size="18" fill="#FFC94A">7 / 20</text>
-  <rect x="565" y="572" width="32" height="32" rx="8" fill="#8A5CF6"/>
-  <polygon points="230,680 245,705 230,730 215,705" fill="#8A5CF6"/>
-  <circle cx="430" cy="720" r="18" fill="#131036" stroke="#FF5D8F" stroke-width="3"/>
-  <rect x="60" y="825" width="560" height="50" fill="#2A245C"/>
-  <rect x="295" y="805" width="90" height="24" rx="10" fill="#FFC94A"/>
+  <!-- 4. Game Play -->
+  <text x="48" y="396" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#3F3F46">4. Game Play</text>
+  <rect x="48" y="408" width="340" height="192" rx="6" fill="#FAFAFA" stroke="#A1A1AA" stroke-width="1.5"/>
+  <line x1="48" y1="440" x2="388" y2="440" stroke="#D4D4D8" stroke-width="1.5"/>
+  <circle cx="68" cy="424" r="7" fill="#D4D4D8" stroke="#71717A" stroke-width="1.5"/>
+  <circle cx="88" cy="424" r="7" fill="#D4D4D8" stroke="#71717A" stroke-width="1.5"/>
+  <circle cx="108" cy="424" r="7" fill="#D4D4D8" stroke="#71717A" stroke-width="1.5"/>
+  <text x="218" y="429" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#27272A">60s</text>
+  <text x="330" y="428" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="11" fill="#27272A">0/20</text>
+  <rect x="354" y="414" width="22" height="20" rx="4" fill="#E4E4E7" stroke="#71717A" stroke-width="1.5"/>
+  <text x="365" y="428" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" fill="#27272A">II</text>
+  <rect x="183" y="562" width="70" height="16" rx="5" fill="#D4D4D8" stroke="#52525B" stroke-width="1.5"/>
+  <line x1="48" y1="578" x2="388" y2="578" stroke="#A1A1AA" stroke-width="1.5"/>
 
-  <!-- 5. Pause (bottom-center) -->
-  <text x="680" y="545" font-family="Nunito, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F5F3FF">5. Pause</text>
-  <rect x="680" y="560" width="560" height="315" rx="14" fill="#120F33" stroke="#8A5CF6" stroke-width="3"/>
-  <rect x="820" y="585" width="280" height="265" rx="18" fill="#1E1A4D" stroke="#8A5CF6" stroke-width="3"/>
-  <text x="960" y="630" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="26" fill="#FFC94A">PAUSED</text>
-  <rect x="860" y="655" width="200" height="44" rx="12" fill="#FFC94A"/>
-  <text x="960" y="684" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="18" fill="#1E1A4D">RESUME</text>
-  <rect x="860" y="712" width="200" height="44" rx="12" fill="#8A5CF6"/>
-  <text x="960" y="741" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="18" fill="#F5F3FF">SETTINGS</text>
-  <rect x="860" y="769" width="200" height="44" rx="12" fill="#FF5D8F"/>
-  <text x="960" y="798" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="18" fill="#F5F3FF">MAIN MENU</text>
+  <!-- 5. Pause -->
+  <text x="430" y="396" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#3F3F46">5. Pause</text>
+  <rect x="430" y="408" width="340" height="192" rx="6" fill="#FAFAFA" stroke="#A1A1AA" stroke-width="1.5"/>
+  <rect x="510" y="426" width="180" height="156" rx="8" fill="#FFFFFF" stroke="#71717A" stroke-width="1.5"/>
+  <text x="600" y="452" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#27272A">Paused</text>
+  <rect x="545" y="466" width="110" height="26" rx="5" fill="#E4E4E7" stroke="#71717A" stroke-width="1.5"/>
+  <text x="600" y="483" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" fill="#27272A">Resume</text>
+  <rect x="545" y="500" width="110" height="26" rx="5" fill="#E4E4E7" stroke="#71717A" stroke-width="1.5"/>
+  <text x="600" y="517" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" fill="#27272A">Settings</text>
+  <rect x="545" y="534" width="110" height="26" rx="5" fill="#E4E4E7" stroke="#71717A" stroke-width="1.5"/>
+  <text x="600" y="551" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" fill="#27272A">Main Menu</text>
 
-  <!-- 6. Game Over / Win (bottom-right) -->
-  <text x="1300" y="545" font-family="Nunito, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F5F3FF">6. Game Over / Win</text>
-  <rect x="1300" y="560" width="560" height="315" rx="14" fill="#120F33" stroke="#8A5CF6" stroke-width="3"/>
-  <rect x="1400" y="585" width="360" height="265" rx="18" fill="#1E1A4D" stroke="#8A5CF6" stroke-width="3"/>
-  <text x="1580" y="638" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="30" fill="#FFC94A">YOU WIN!</text>
-  <text x="1580" y="672" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="16" fill="#F5F3FF">You caught all 20 crystals.</text>
-  <text x="1580" y="718" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="28" fill="#FFC94A">Score: 200</text>
-  <text x="1580" y="748" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="16" fill="#F5F3FF">Best: 200</text>
-  <rect x="1430" y="775" width="135" height="44" rx="12" fill="#FFC94A"/>
-  <text x="1497" y="803" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="18" fill="#1E1A4D">RESTART</text>
-  <rect x="1595" y="775" width="135" height="44" rx="12" fill="#FF5D8F"/>
-  <text x="1662" y="803" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="18" fill="#F5F3FF">MENU</text>
+  <!-- 6. Game Over / Win -->
+  <text x="812" y="396" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#3F3F46">6. Game Over / Win</text>
+  <rect x="812" y="408" width="340" height="192" rx="6" fill="#FAFAFA" stroke="#A1A1AA" stroke-width="1.5"/>
+  <rect x="872" y="426" width="220" height="156" rx="8" fill="#FFFFFF" stroke="#71717A" stroke-width="1.5"/>
+  <text x="982" y="458" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#27272A">YOU WIN / GAME OVER</text>
+  <text x="982" y="492" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#52525B">Score: 200</text>
+  <text x="982" y="514" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" fill="#71717A">Best: 200</text>
+  <rect x="892" y="536" width="84" height="28" rx="5" fill="#E4E4E7" stroke="#71717A" stroke-width="1.5"/>
+  <text x="934" y="554" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" fill="#27272A">Restart</text>
+  <rect x="988" y="536" width="84" height="28" rx="5" fill="#E4E4E7" stroke="#71717A" stroke-width="1.5"/>
+  <text x="1030" y="554" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" fill="#27272A">Menu</text>
 </svg>

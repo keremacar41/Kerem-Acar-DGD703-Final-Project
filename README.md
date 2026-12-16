@@ -24,7 +24,7 @@ Crystal Catcher is a simple 2D arcade catching game set in a purple night valley
 
 ## 4. UI Vision
 - The UI should feel cozy, soft, and a bit bouncy against the dark night valley background.
-- Inspirations: I took clean readable menus from Celeste, the dark calm palette and minimal HUD from Hollow Knight, friendly chunky buttons from Stardew Valley, bouncy button feedback from Fall Guys, clear pause and result overlays from Hades, and corner-anchored HUD layout from Dead Cells.
+- Inspirations: I took clean readable menus from Celeste, the dark calm palette and minimal HUD from Hollow Knight, friendly chunky buttons from Stardew Valley, clear pause and result overlays from Hades, and corner-anchored HUD layout from Dead Cells.
 - At a glance: lives sit at the top-left, the timer sits top-center and turns pink when under 10 seconds, and the crystal goal plus score sit at the top-right next to the pause button.
 
 ## 5. Style Guide
@@ -87,7 +87,7 @@ Status: Planned / Wireframed / In Unity / Done
 - What I changed after the test:
 
 ## 10. AI Use
-I used Antigravity (AI coding assistant) to help set up the scene builder script, write the C# scripts, generate the simple sprites and sounds with code, and draft this README. I checked and edited the results.
+- Antigravity / Gemini: help with C# scripts, DOTween UI animations, and simple procedural UI/audio assets.
 
 ## 11. Credits & Licences
 - Lilita One font by Juan Montoreano (SIL Open Font License 1.1): https://fonts.google.com/specimen/Lilita+One
