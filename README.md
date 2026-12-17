@@ -8,12 +8,12 @@ Figma board: https://www.figma.com/design/OFFy17XEeLSqjh4nLyL58c/Crystal-Catcher
 Gameplay video: `Video/Kerem-Acar-Gameplay.mp4`  
 
 ## 1. Concept
-Crystal Catcher is a simple 2D arcade catching game set in a purple night valley. I move a glowing catcher left and right along the ground to collect falling crystals while avoiding dark shadow orbs. The game focuses on clean UI/UX, readable HUD feedback, and bouncy menu animations across all six screens.
+Crystal Catcher is a simple 2D arcade catching game set in a purple night valley with 1000 progressively harder levels. I move a glowing catcher left and right along the ground to collect falling crystals while avoiding dark shadow orbs. Each level scales up crystal goals, fall speed, spawn rate, hazard density, and wind sway, while keeping the focus on clean UI/UX, readable HUD feedback, and bouncy menu animations across all six screens.
 
 ## 2. Core Mechanic
-- The player: moves the catcher left and right along the bottom of the screen to catch falling crystals (+10 points each) and avoid shadow orbs (-1 life each).
-- Win when: 20 crystals are collected before time or lives run out.
-- Lose when: all 3 lives reach 0, or the 60 second timer runs out.
+- The player: moves the catcher left and right along the bottom of the screen to catch falling crystals and avoid shadow orbs (-1 life each) across 1000 progressive levels (every 10th level is a 2x-score Rush level, and Level 15+ adds horizontal wind sway).
+- Win when: the current level's target crystals (scaling from 8 on Level 1 up to 67 on Level 1000) are collected before time or lives run out, unlocking the next level.
+- Lose when: all 3 lives reach 0, or the level timer runs out.
 
 ## 3. Controls
 | Key / Input | Action |
@@ -55,11 +55,11 @@ Video/        Kerem-Acar-Gameplay.mp4
 | # | Screen | What's on it | Goes to | Status |
 |---|------------------|------------|----------|----------|
 | 1 | Splash | Game title, crystal icons, progress bar, loading percentage | Main Menu (auto) | Done |
-| 2 | Main Menu | Breathing title, best score, Play, Settings, Quit | Game Play, Settings | Done |
+| 2 | Main Menu | Breathing title, 1000-level selector (`<< < > >>`), goal & best score, Play, Settings, Quit | Game Play, Settings | Done |
 | 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
-| 4 | Game Play | Hearts, countdown, timer, crystal goal, score, Pause button | Pause, Game Over / Win | Done |
+| 4 | Game Play | Hearts, level & timer, crystal goal, score, Pause button | Pause, Game Over / Win | Done |
 | 5 | Pause | Resume, Settings, Main Menu | Game Play, Settings, Main Menu | Done |
-| 6 | Game Over / Win | Result title, reason, score count-up, best score, Restart, Menu | Game Play, Main Menu | Done |
+| 6 | Game Over / Win | Level clear / game over title, score count-up, best score, Next Level / Retry, Menu | Game Play, Main Menu | Done |
 
 Status: Planned / Wireframed / In Unity / Done
 

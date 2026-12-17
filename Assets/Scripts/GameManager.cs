@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// Coordinates the Crystal Catcher gameplay loop, countdown, score/lives/timer, and end-game transitions.
+/// Coordinates the Crystal Catcher gameplay loop across 1000 progressive levels, countdown, HUD, and end-game transitions.
 /// </summary>
 public class GameManager : MonoBehaviour
 {
@@ -17,19 +17,21 @@ public class GameManager : MonoBehaviour
     }
 
     [Header("Rules")]
-    [SerializeField] private int targetCrystals = 20;
+    [SerializeField] private int targetCrystals = 8;
     [SerializeField] private int startLives = 3;
-    [SerializeField] private float roundTime = 60f;
+    [SerializeField] private float roundTime = 45f;
     [SerializeField] private int pointsPerCrystal = 10;
 
     [Header("References")]
     [SerializeField] private HUDController hud;
     [SerializeField] private ItemSpawner spawner;
+    [SerializeField] private PlayerController player;
     [SerializeField] private PauseMenu pauseMenu;
     [SerializeField] private GameOverPanel gameOverPanel;
     [SerializeField] private RectTransform gameArea;
     [SerializeField] private TMP_Text countdownText;
 
+    private int currentLevel = 1;
     private int score;
     private int crystals;
     private int lives;
@@ -38,17 +40,39 @@ public class GameManager : MonoBehaviour
     public GameState State { get; private set; } = GameState.Countdown;
     public float RoundTime => roundTime;
     public int TargetCrystals => targetCrystals;
+    public int CurrentLevel => currentLevel;
 
     private void Start()
     {
+        currentLevel = LevelProgression.GetCurrentLevel();
+        LevelProgression.LevelData cfg = LevelProgression.Evaluate(currentLevel);
+
+        targetCrystals = cfg.TargetCrystals;
+        roundTime = cfg.RoundTime;
+        pointsPerCrystal = cfg.PointsPerCrystal;
+
         score = 0;
         crystals = 0;
         lives = startLives;
         timeRemaining = roundTime;
 
+        if (spawner != null)
+        {
+            spawner.Configure(cfg);
+        }
+
+        if (player == null)
+        {
+            player = FindFirstObjectByType<PlayerController>();
+        }
+        if (player != null)
+        {
+            player.SetMoveSpeed(cfg.PlayerSpeed);
+        }
+
         if (hud != null)
         {
-            hud.Initialize(targetCrystals, Mathf.CeilToInt(roundTime));
+            hud.Initialize(currentLevel, cfg.IsRushLevel, targetCrystals, Mathf.CeilToInt(roundTime));
         }
 
         StartCoroutine(CountdownAndStart());
@@ -71,7 +95,7 @@ public class GameManager : MonoBehaviour
         {
             timeRemaining = 0f;
             if (hud != null) hud.SetTime(0);
-            EndGame(false, "Time's up.");
+            EndGame(false, $"Level {currentLevel} · Time's up.");
             return;
         }
 
@@ -107,7 +131,10 @@ public class GameManager : MonoBehaviour
 
         if (crystals >= targetCrystals)
         {
-            EndGame(true, $"You caught all {targetCrystals} crystals.");
+            string msg = currentLevel >= LevelProgression.TotalLevels
+                ? "You mastered all 1000 levels!"
+                : $"You caught all {targetCrystals} crystals. Level {currentLevel + 1} unlocked!";
+            EndGame(true, msg);
         }
     }
 
@@ -137,14 +164,14 @@ public class GameManager : MonoBehaviour
 
         if (lives <= 0)
         {
-            EndGame(false, "You ran out of lives.");
+            EndGame(false, $"Level {currentLevel} · You ran out of lives.");
         }
     }
 
     private IEnumerator CountdownAndStart()
     {
         State = GameState.Countdown;
-        string[] steps = { "3", "2", "1", "GO!" };
+        string[] steps = { $"LEVEL {currentLevel}", "3", "2", "1", "GO!" };
 
         if (countdownText != null)
         {
@@ -164,7 +191,7 @@ public class GameManager : MonoBehaviour
                     AudioManager.Instance.PlayCountdown();
                 }
 
-                yield return new WaitForSecondsRealtime(0.75f);
+                yield return new WaitForSecondsRealtime(i == 0 ? 0.85f : 0.65f);
             }
             countdownText.gameObject.SetActive(false);
         }
@@ -199,6 +226,11 @@ public class GameManager : MonoBehaviour
             }
         }
 
+        if (win)
+        {
+            LevelProgression.CompleteLevel(currentLevel);
+        }
+
         int bestScore = PlayerPrefs.GetInt(MainMenu.PrefBestScore, 0);
         if (score > bestScore)
         {
@@ -221,7 +253,7 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSecondsRealtime(0.5f);
         if (gameOverPanel != null)
         {
-            gameOverPanel.Show(win, reason, finalScore, bestScore);
+            gameOverPanel.Show(win, currentLevel, reason, finalScore, bestScore);
         }
     }
 }

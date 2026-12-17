@@ -15,6 +15,11 @@ public class PlayerController : MonoBehaviour
 
     public RectTransform RectTransform => rectTransform != null ? rectTransform : (rectTransform = GetComponent<RectTransform>());
 
+    public void SetMoveSpeed(float speed)
+    {
+        moveSpeed = Mathf.Max(200f, speed);
+    }
+
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();

@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Spawns crystals and shadow orbs across the top of the game area with ramping pace over the round.
+/// Spawns crystals and shadow orbs across the top of the game area using the active level's difficulty settings.
 /// </summary>
 public class ItemSpawner : MonoBehaviour
 {
@@ -19,8 +19,21 @@ public class ItemSpawner : MonoBehaviour
     [SerializeField] private float endSpeed = 650f;
     [SerializeField, Range(0f, 1f)] private float orbChance = 0.3f;
 
+    private float swayAmplitude;
+    private float swayFrequency;
     private Coroutine spawnRoutine;
     private float elapsed;
+
+    public void Configure(LevelProgression.LevelData data)
+    {
+        startInterval = data.StartInterval;
+        endInterval = data.EndInterval;
+        startSpeed = data.StartSpeed;
+        endSpeed = data.EndSpeed;
+        orbChance = data.OrbChance;
+        swayAmplitude = data.SwayAmplitude;
+        swayFrequency = data.SwayFrequency;
+    }
 
     public void Begin()
     {
@@ -92,6 +105,13 @@ public class ItemSpawner : MonoBehaviour
         }
 
         RectTransform playerRt = playerController != null ? playerController.RectTransform : null;
-        item.Initialize(spawnOrb ? FallingItem.ItemType.Orb : FallingItem.ItemType.Crystal, speed, spawnParent, playerRt, gameManager);
+        item.Initialize(
+            spawnOrb ? FallingItem.ItemType.Orb : FallingItem.ItemType.Crystal,
+            speed,
+            spawnParent,
+            playerRt,
+            gameManager,
+            swayAmplitude,
+            swayFrequency);
     }
 }

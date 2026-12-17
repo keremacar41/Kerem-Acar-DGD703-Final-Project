@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// Displays the win or game-over result panel with animated score count-up and navigation buttons.
+/// Displays the win or game-over result panel with Next Level / Retry support and animated score count-up.
 /// </summary>
 public class GameOverPanel : MonoBehaviour
 {
@@ -15,6 +15,7 @@ public class GameOverPanel : MonoBehaviour
     [SerializeField] private TMP_Text resultSubtitle;
     [SerializeField] private TMP_Text finalScoreText;
     [SerializeField] private TMP_Text bestScoreText;
+    [SerializeField] private TMP_Text primaryButtonLabel;
 
     private Tween countTween;
 
@@ -24,12 +25,34 @@ public class GameOverPanel : MonoBehaviour
         if (resultTitle != null) resultTitle.transform.DOKill();
     }
 
-    public void Show(bool win, string reason, int finalScore, int bestScore)
+    public void Show(bool win, int completedLevel, string reason, int finalScore, int bestScore)
     {
         if (resultTitle != null)
         {
-            resultTitle.text = win ? "YOU WIN!" : "GAME OVER";
-            resultTitle.color = win ? StarGold : OrbPink;
+            if (win)
+            {
+                resultTitle.text = completedLevel >= LevelProgression.TotalLevels
+                    ? "ALL 1000 CLEAR!"
+                    : $"LEVEL {completedLevel} CLEAR!";
+                resultTitle.color = StarGold;
+            }
+            else
+            {
+                resultTitle.text = "GAME OVER";
+                resultTitle.color = OrbPink;
+            }
+        }
+
+        if (primaryButtonLabel != null)
+        {
+            if (win)
+            {
+                primaryButtonLabel.text = completedLevel >= LevelProgression.TotalLevels ? "REPLAY" : "NEXT LEVEL";
+            }
+            else
+            {
+                primaryButtonLabel.text = "RETRY";
+            }
         }
 
         if (resultSubtitle != null)

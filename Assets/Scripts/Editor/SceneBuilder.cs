@@ -221,7 +221,7 @@ public static class SceneBuilder
         titleGroup.anchorMin = new Vector2(0.5f, 1f);
         titleGroup.anchorMax = new Vector2(0.5f, 1f);
         titleGroup.sizeDelta = new Vector2(1450f, 220f);
-        titleGroup.anchoredPosition = new Vector2(0f, -220f);
+        titleGroup.anchoredPosition = new Vector2(0f, -190f);
         titleGroup.gameObject.AddComponent<TitleBreathe>();
 
         TextMeshProUGUI titleText = UIPrefabBuilder.CreateTMPText("TitleText", titleGroup, "CRYSTAL CATCHER", lilita, 150f, UIPrefabBuilder.StarGold);
@@ -240,47 +240,72 @@ public static class SceneBuilder
         rightCrystal.rectTransform.anchoredPosition = new Vector2(660f, 0f);
         rightCrystal.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -15f);
 
-        // Best Score
-        TextMeshProUGUI bestText = UIPrefabBuilder.CreateTMPText("BestScoreText", canvas.transform, "Best: 0", nunito, 40f, UIPrefabBuilder.MoonWhite);
-        bestText.rectTransform.anchorMin = new Vector2(0.5f, 1f);
-        bestText.rectTransform.anchorMax = new Vector2(0.5f, 1f);
-        bestText.rectTransform.sizeDelta = new Vector2(400f, 60f);
-        bestText.rectTransform.anchoredPosition = new Vector2(0f, -360f);
-
-        // Button Group
-        RectTransform buttonGroup = UIPrefabBuilder.CreateUIObject("ButtonGroup", canvas.transform);
-        buttonGroup.sizeDelta = new Vector2(560f, 440f);
-        buttonGroup.anchoredPosition = new Vector2(0f, -135f);
-
         GameObject ctrlObj = new GameObject("MainMenuController");
         MainMenu menu = ctrlObj.AddComponent<MainMenu>();
 
+        // 1000-Level Selector Group
+        RectTransform levelSelectorGroup = UIPrefabBuilder.CreateUIObject("LevelSelectorGroup", canvas.transform);
+        levelSelectorGroup.anchorMin = new Vector2(0.5f, 1f);
+        levelSelectorGroup.anchorMax = new Vector2(0.5f, 1f);
+        levelSelectorGroup.sizeDelta = new Vector2(820f, 84f);
+        levelSelectorGroup.anchoredPosition = new Vector2(0f, -345f);
+
+        GameObject prevJumpObj = CreateSmallSelectorButton(styledButtonPrefab, levelSelectorGroup, "PrevJumpButton", "<<", new Vector2(92f, 74f), new Vector2(-340f, 0f), 34f);
+        UnityEventTools.AddPersistentListener(prevJumpObj.GetComponent<Button>().onClick, menu.OnPrevJumpClicked);
+
+        GameObject prevLvObj = CreateSmallSelectorButton(styledButtonPrefab, levelSelectorGroup, "PrevLevelButton", "<", new Vector2(82f, 74f), new Vector2(-238f, 0f), 40f);
+        UnityEventTools.AddPersistentListener(prevLvObj.GetComponent<Button>().onClick, menu.OnPrevLevelClicked);
+
+        TextMeshProUGUI levelTitleText = UIPrefabBuilder.CreateTMPText("LevelTitleText", levelSelectorGroup, "LEVEL 1 / 1000", lilita, 46f, UIPrefabBuilder.StarGold);
+        levelTitleText.rectTransform.sizeDelta = new Vector2(370f, 74f);
+        Outline lvOutline = levelTitleText.gameObject.AddComponent<Outline>();
+        lvOutline.effectColor = UIPrefabBuilder.DeepIndigo;
+        lvOutline.effectDistance = new Vector2(3f, -3f);
+
+        GameObject nextLvObj = CreateSmallSelectorButton(styledButtonPrefab, levelSelectorGroup, "NextLevelButton", ">", new Vector2(82f, 74f), new Vector2(238f, 0f), 40f);
+        UnityEventTools.AddPersistentListener(nextLvObj.GetComponent<Button>().onClick, menu.OnNextLevelClicked);
+
+        GameObject nextJumpObj = CreateSmallSelectorButton(styledButtonPrefab, levelSelectorGroup, "NextJumpButton", ">>", new Vector2(92f, 74f), new Vector2(340f, 0f), 34f);
+        UnityEventTools.AddPersistentListener(nextJumpObj.GetComponent<Button>().onClick, menu.OnNextJumpClicked);
+
+        // Goal & Best Score
+        TextMeshProUGUI bestText = UIPrefabBuilder.CreateTMPText("BestScoreText", canvas.transform, "Goal: 8 Crystals (45s)  ·  Best: 0", nunito, 32f, UIPrefabBuilder.MoonWhite);
+        bestText.rectTransform.anchorMin = new Vector2(0.5f, 1f);
+        bestText.rectTransform.anchorMax = new Vector2(0.5f, 1f);
+        bestText.rectTransform.sizeDelta = new Vector2(860f, 50f);
+        bestText.rectTransform.anchoredPosition = new Vector2(0f, -420f);
+
+        // Button Group
+        RectTransform buttonGroup = UIPrefabBuilder.CreateUIObject("ButtonGroup", canvas.transform);
+        buttonGroup.sizeDelta = new Vector2(560f, 410f);
+        buttonGroup.anchoredPosition = new Vector2(0f, -175f);
+
         GameObject playObj = (GameObject)PrefabUtility.InstantiatePrefab(styledButtonPrefab, buttonGroup);
         playObj.name = "PlayButton";
-        UIPrefabBuilder.ConfigureButtonInstance(playObj, "PLAY", UIPrefabBuilder.StarGold, UIPrefabBuilder.NightIndigo, new Vector2(520f, 120f));
-        playObj.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 145f);
+        UIPrefabBuilder.ConfigureButtonInstance(playObj, "PLAY", UIPrefabBuilder.StarGold, UIPrefabBuilder.NightIndigo, new Vector2(520f, 112f));
+        playObj.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 138f);
         UnityEventTools.AddPersistentListener(playObj.GetComponent<Button>().onClick, menu.OnPlayClicked);
 
         GameObject settingsBtnObj = (GameObject)PrefabUtility.InstantiatePrefab(styledButtonPrefab, buttonGroup);
         settingsBtnObj.name = "SettingsButton";
-        UIPrefabBuilder.ConfigureButtonInstance(settingsBtnObj, "SETTINGS", UIPrefabBuilder.CrystalPurple, UIPrefabBuilder.MoonWhite, new Vector2(520f, 120f));
-        settingsBtnObj.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -5f);
+        UIPrefabBuilder.ConfigureButtonInstance(settingsBtnObj, "SETTINGS", UIPrefabBuilder.CrystalPurple, UIPrefabBuilder.MoonWhite, new Vector2(520f, 112f));
+        settingsBtnObj.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 0f);
         UnityEventTools.AddPersistentListener(settingsBtnObj.GetComponent<Button>().onClick, menu.OnSettingsClicked);
 
         GameObject quitObj = (GameObject)PrefabUtility.InstantiatePrefab(styledButtonPrefab, buttonGroup);
         quitObj.name = "QuitButton";
-        UIPrefabBuilder.ConfigureButtonInstance(quitObj, "QUIT", UIPrefabBuilder.OrbPink, UIPrefabBuilder.MoonWhite, new Vector2(520f, 120f));
-        quitObj.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -155f);
+        UIPrefabBuilder.ConfigureButtonInstance(quitObj, "QUIT", UIPrefabBuilder.OrbPink, UIPrefabBuilder.MoonWhite, new Vector2(520f, 112f));
+        quitObj.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -138f);
         UnityEventTools.AddPersistentListener(quitObj.GetComponent<Button>().onClick, menu.OnQuitClicked);
 
         // Footer
         Color footerCol = UIPrefabBuilder.MoonWhite;
         footerCol.a = 0.7f;
-        TextMeshProUGUI footer = UIPrefabBuilder.CreateTMPText("FooterText", canvas.transform, "v0.1 · Kerem Acar", nunito, 28f, footerCol, TextAlignmentOptions.BottomLeft);
+        TextMeshProUGUI footer = UIPrefabBuilder.CreateTMPText("FooterText", canvas.transform, "v0.2 · 1000 Levels · Kerem Acar", nunito, 28f, footerCol, TextAlignmentOptions.BottomLeft);
         footer.rectTransform.anchorMin = new Vector2(0f, 0f);
         footer.rectTransform.anchorMax = new Vector2(0f, 0f);
         footer.rectTransform.pivot = new Vector2(0f, 0f);
-        footer.rectTransform.sizeDelta = new Vector2(500f, 50f);
+        footer.rectTransform.sizeDelta = new Vector2(560f, 50f);
         footer.rectTransform.anchoredPosition = new Vector2(36f, 24f);
 
         // Settings Panel Instance
@@ -297,6 +322,7 @@ public static class SceneBuilder
         btnsProp.GetArrayElementAtIndex(2).objectReferenceValue = quitObj.GetComponent<RectTransform>();
         menuSo.FindProperty("settingsPanel").objectReferenceValue = settingsInstance.GetComponent<PanelAnimator>();
         menuSo.FindProperty("bestScoreText").objectReferenceValue = bestText;
+        menuSo.FindProperty("levelTitleText").objectReferenceValue = levelTitleText;
         menuSo.ApplyModifiedPropertiesWithoutUndo();
 
         ValidateSceneNaming(scene);
@@ -385,14 +411,14 @@ public static class SceneBuilder
         RectTransform timerGroup = UIPrefabBuilder.CreateUIObject("TimerGroup", hudRt);
         timerGroup.anchorMin = new Vector2(0.5f, 1f);
         timerGroup.anchorMax = new Vector2(0.5f, 1f);
-        timerGroup.sizeDelta = new Vector2(260f, 130f);
+        timerGroup.sizeDelta = new Vector2(440f, 130f);
         timerGroup.anchoredPosition = new Vector2(0f, -75f);
 
-        TextMeshProUGUI timeLabel = UIPrefabBuilder.CreateTMPText("TimeLabel", timerGroup, "TIME", nunito, 26f, UIPrefabBuilder.MoonWhite);
-        timeLabel.rectTransform.sizeDelta = new Vector2(200f, 36f);
+        TextMeshProUGUI timeLabel = UIPrefabBuilder.CreateTMPText("TimeLabel", timerGroup, "LEVEL 1 · TIME", nunito, 26f, UIPrefabBuilder.MoonWhite);
+        timeLabel.rectTransform.sizeDelta = new Vector2(420f, 36f);
         timeLabel.rectTransform.anchoredPosition = new Vector2(0f, 38f);
 
-        TextMeshProUGUI timeText = UIPrefabBuilder.CreateTMPText("TimeText", timerGroup, "60", lilita, 74f, UIPrefabBuilder.MoonWhite);
+        TextMeshProUGUI timeText = UIPrefabBuilder.CreateTMPText("TimeText", timerGroup, "45", lilita, 74f, UIPrefabBuilder.MoonWhite);
         timeText.rectTransform.sizeDelta = new Vector2(240f, 84f);
         timeText.rectTransform.anchoredPosition = new Vector2(0f, -14f);
 
@@ -408,7 +434,7 @@ public static class SceneBuilder
         hudCrystal.rectTransform.sizeDelta = new Vector2(56f, 56f);
         hudCrystal.rectTransform.anchoredPosition = new Vector2(-190f, 18f);
 
-        TextMeshProUGUI crystalsText = UIPrefabBuilder.CreateTMPText("CrystalsText", scoreGroup, "0 / 20", lilita, 56f, UIPrefabBuilder.StarGold, TextAlignmentOptions.Right);
+        TextMeshProUGUI crystalsText = UIPrefabBuilder.CreateTMPText("CrystalsText", scoreGroup, "0 / 8", lilita, 56f, UIPrefabBuilder.StarGold, TextAlignmentOptions.Right);
         crystalsText.rectTransform.sizeDelta = new Vector2(220f, 68f);
         crystalsText.rectTransform.anchoredPosition = new Vector2(-10f, 18f);
 
@@ -436,6 +462,7 @@ public static class SceneBuilder
         UnityEventTools.AddPersistentListener(pauseBtn.onClick, pauseMenu.Pause);
 
         SerializedObject hudSo = new SerializedObject(hud);
+        hudSo.FindProperty("levelLabelText").objectReferenceValue = timeLabel;
         hudSo.FindProperty("scoreText").objectReferenceValue = scoreText;
         hudSo.FindProperty("crystalsText").objectReferenceValue = crystalsText;
         hudSo.FindProperty("timeText").objectReferenceValue = timeText;
@@ -447,8 +474,11 @@ public static class SceneBuilder
         hudSo.ApplyModifiedPropertiesWithoutUndo();
 
         // Countdown Text
-        TextMeshProUGUI countdownText = UIPrefabBuilder.CreateTMPText("CountdownText", canvas.transform, "3", lilita, 220f, UIPrefabBuilder.StarGold);
-        countdownText.rectTransform.sizeDelta = new Vector2(600f, 280f);
+        TextMeshProUGUI countdownText = UIPrefabBuilder.CreateTMPText("CountdownText", canvas.transform, "LEVEL 1", lilita, 190f, UIPrefabBuilder.StarGold);
+        countdownText.rectTransform.sizeDelta = new Vector2(1200f, 280f);
+        countdownText.enableAutoSizing = true;
+        countdownText.fontSizeMin = 90f;
+        countdownText.fontSizeMax = 200f;
         Outline cdOutline = countdownText.gameObject.AddComponent<Outline>();
         cdOutline.effectColor = UIPrefabBuilder.DeepIndigo;
         cdOutline.effectDistance = new Vector2(6f, -6f);
@@ -468,6 +498,7 @@ public static class SceneBuilder
         // Wire GameManager & PauseMenu
         UIPrefabBuilder.SetRef(gameManager, "hud", hud);
         UIPrefabBuilder.SetRef(gameManager, "spawner", spawner);
+        UIPrefabBuilder.SetRef(gameManager, "player", player);
         UIPrefabBuilder.SetRef(gameManager, "pauseMenu", pauseMenu);
         UIPrefabBuilder.SetRef(gameManager, "gameOverPanel", gameOverPanel);
         UIPrefabBuilder.SetRef(gameManager, "gameArea", gameArea);
@@ -565,26 +596,31 @@ public static class SceneBuilder
 
         UIPrefabBuilder.SetRef(anim, "window", window.rectTransform);
 
-        TextMeshProUGUI title = UIPrefabBuilder.CreateTMPText("ResultTitle", window.transform, "YOU WIN!", lilita, 110f, UIPrefabBuilder.StarGold);
-        title.rectTransform.sizeDelta = new Vector2(800f, 140f);
+        TextMeshProUGUI title = UIPrefabBuilder.CreateTMPText("ResultTitle", window.transform, "LEVEL 1 CLEAR!", lilita, 100f, UIPrefabBuilder.StarGold);
+        title.rectTransform.sizeDelta = new Vector2(820f, 140f);
         title.rectTransform.anchoredPosition = new Vector2(0f, 235f);
+        title.enableAutoSizing = true;
+        title.fontSizeMin = 68f;
+        title.fontSizeMax = 100f;
 
-        TextMeshProUGUI subtitle = UIPrefabBuilder.CreateTMPText("ResultSubtitle", window.transform, "You caught all 20 crystals.", nunito, 40f, UIPrefabBuilder.MoonWhite);
-        subtitle.rectTransform.sizeDelta = new Vector2(780f, 70f);
+        TextMeshProUGUI subtitle = UIPrefabBuilder.CreateTMPText("ResultSubtitle", window.transform, "You caught all 8 crystals. Level 2 unlocked!", nunito, 34f, UIPrefabBuilder.MoonWhite);
+        subtitle.rectTransform.sizeDelta = new Vector2(800f, 80f);
         subtitle.rectTransform.anchoredPosition = new Vector2(0f, 120f);
 
-        TextMeshProUGUI finalScore = UIPrefabBuilder.CreateTMPText("FinalScoreText", window.transform, "Score: 200", lilita, 74f, UIPrefabBuilder.StarGold);
+        TextMeshProUGUI finalScore = UIPrefabBuilder.CreateTMPText("FinalScoreText", window.transform, "Score: 80", lilita, 74f, UIPrefabBuilder.StarGold);
         finalScore.rectTransform.sizeDelta = new Vector2(700f, 100f);
         finalScore.rectTransform.anchoredPosition = new Vector2(0f, 5f);
 
-        TextMeshProUGUI bestScore = UIPrefabBuilder.CreateTMPText("BestScoreText", window.transform, "Best: 200", nunito, 38f, UIPrefabBuilder.MoonWhite);
+        TextMeshProUGUI bestScore = UIPrefabBuilder.CreateTMPText("BestScoreText", window.transform, "Best: 80", nunito, 38f, UIPrefabBuilder.MoonWhite);
         bestScore.rectTransform.sizeDelta = new Vector2(600f, 60f);
         bestScore.rectTransform.anchoredPosition = new Vector2(0f, -85f);
 
         GameObject restartObj = (GameObject)PrefabUtility.InstantiatePrefab(styledButtonPrefab, window.transform);
         restartObj.name = "RestartButton";
-        UIPrefabBuilder.ConfigureButtonInstance(restartObj, "RESTART", UIPrefabBuilder.StarGold, UIPrefabBuilder.NightIndigo, new Vector2(360f, 110f));
+        UIPrefabBuilder.ConfigureButtonInstance(restartObj, "NEXT LEVEL", UIPrefabBuilder.StarGold, UIPrefabBuilder.NightIndigo, new Vector2(380f, 110f));
         restartObj.GetComponent<RectTransform>().anchoredPosition = new Vector2(-205f, -235f);
+        TMP_Text restartLabel = restartObj.transform.Find("Label")?.GetComponent<TMP_Text>();
+        if (restartLabel != null) restartLabel.fontSize = 44f;
         UnityEventTools.AddPersistentListener(restartObj.GetComponent<Button>().onClick, panel.OnRestartClicked);
 
         GameObject menuObj = (GameObject)PrefabUtility.InstantiatePrefab(styledButtonPrefab, window.transform);
@@ -598,9 +634,36 @@ public static class SceneBuilder
         UIPrefabBuilder.SetRef(panel, "resultSubtitle", subtitle);
         UIPrefabBuilder.SetRef(panel, "finalScoreText", finalScore);
         UIPrefabBuilder.SetRef(panel, "bestScoreText", bestScore);
+        if (restartLabel != null)
+        {
+            UIPrefabBuilder.SetRef(panel, "primaryButtonLabel", restartLabel);
+        }
 
         root.gameObject.SetActive(false);
         return panel;
+    }
+
+    private static GameObject CreateSmallSelectorButton(
+        GameObject styledButtonPrefab,
+        Transform parent,
+        string name,
+        string text,
+        Vector2 size,
+        Vector2 anchoredPos,
+        float fontSize)
+    {
+        GameObject obj = (GameObject)PrefabUtility.InstantiatePrefab(styledButtonPrefab, parent);
+        obj.name = name;
+        UIPrefabBuilder.ConfigureButtonInstance(obj, text, UIPrefabBuilder.CrystalPurple, UIPrefabBuilder.MoonWhite, size);
+        obj.GetComponent<RectTransform>().anchoredPosition = anchoredPos;
+        TMP_Text lbl = obj.transform.Find("Label")?.GetComponent<TMP_Text>();
+        if (lbl != null)
+        {
+            lbl.fontSize = fontSize;
+            lbl.rectTransform.offsetMin = new Vector2(6f, 12f);
+            lbl.rectTransform.offsetMax = new Vector2(-6f, -6f);
+        }
+        return obj;
     }
 
     private static void ValidateSceneNaming(Scene scene)

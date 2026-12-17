@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Moves falling crystals and shadow orbs downward and handles catch/hit detection against the player.
+/// Moves falling crystals and shadow orbs downward (with optional high-level wind sway) and detects player collisions.
 /// </summary>
 public class FallingItem : MonoBehaviour
 {
@@ -22,6 +22,12 @@ public class FallingItem : MonoBehaviour
     private GameManager gameManager;
     private Image itemImage;
     private float fallSpeed = 400f;
+    private float swayAmplitude;
+    private float swayFrequency;
+    private float swayPhase;
+    private float spawnX;
+    private float fallTime;
+    private bool spawnXInitialized;
     private bool consumed;
 
     private readonly Vector3[] itemCorners = new Vector3[4];
@@ -29,13 +35,28 @@ public class FallingItem : MonoBehaviour
 
     public ItemType Type => itemType;
 
-    public void Initialize(ItemType type, float speed, RectTransform area, RectTransform player, GameManager manager)
+    public void Initialize(
+        ItemType type,
+        float speed,
+        RectTransform area,
+        RectTransform player,
+        GameManager manager,
+        float swayAmp = 0f,
+        float swayFreq = 0f)
     {
         itemType = type;
         fallSpeed = speed;
         gameArea = area;
         playerRect = player;
         gameManager = manager;
+        swayAmplitude = swayAmp;
+        swayFrequency = swayFreq;
+        swayPhase = Random.Range(0f, Mathf.PI * 2f);
+        if (rectTransform != null)
+        {
+            spawnX = rectTransform.anchoredPosition.x;
+            spawnXInitialized = true;
+        }
     }
 
     private void Awake()
@@ -48,6 +69,11 @@ public class FallingItem : MonoBehaviour
     {
         if (rectTransform != null)
         {
+            if (!spawnXInitialized)
+            {
+                spawnX = rectTransform.anchoredPosition.x;
+                spawnXInitialized = true;
+            }
             rectTransform.localScale = Vector3.zero;
             rectTransform.DOScale(Vector3.one, 0.25f)
                 .SetEase(Ease.OutBack)
@@ -67,8 +93,16 @@ public class FallingItem : MonoBehaviour
         if (gameManager != null && gameManager.State != GameManager.GameState.Playing) return;
         if (rectTransform == null || gameArea == null) return;
 
+        fallTime += Time.deltaTime;
         Vector2 pos = rectTransform.anchoredPosition;
         pos.y -= fallSpeed * Time.deltaTime;
+
+        if (swayAmplitude > 0.1f)
+        {
+            float halfW = Mathf.Max(80f, gameArea.rect.width * 0.5f - 70f);
+            pos.x = Mathf.Clamp(spawnX + Mathf.Sin(fallTime * swayFrequency + swayPhase) * swayAmplitude, -halfW, halfW);
+        }
+
         rectTransform.anchoredPosition = pos;
 
         if (itemType == ItemType.Crystal)

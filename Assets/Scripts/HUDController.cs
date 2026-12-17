@@ -4,14 +4,16 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Updates the in-game HUD elements (score, crystal count, timer, and hearts) with DOTween juice.
+/// Updates the in-game HUD elements (level badge, score, crystal count, timer, and hearts) with DOTween juice.
 /// </summary>
 public class HUDController : MonoBehaviour
 {
     private static readonly Color MoonWhite = new Color32(245, 243, 255, 255);
+    private static readonly Color StarGold = new Color32(255, 201, 74, 255);
     private static readonly Color OrbPink = new Color32(255, 93, 143, 255);
     private static readonly Color DimHeart = new Color32(75, 65, 115, 140);
 
+    [SerializeField] private TMP_Text levelLabelText;
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private TMP_Text crystalsText;
     [SerializeField] private TMP_Text timeText;
@@ -35,8 +37,13 @@ public class HUDController : MonoBehaviour
         }
     }
 
-    public void Initialize(int targetCrystals, int startSeconds)
+    public void Initialize(int level, bool isRush, int targetCrystals, int startSeconds)
     {
+        if (levelLabelText != null)
+        {
+            levelLabelText.text = isRush ? $"RUSH LVL {level} · TIME" : $"LEVEL {level} · TIME";
+            levelLabelText.color = isRush ? StarGold : MoonWhite;
+        }
         SetScore(0, false);
         SetCrystals(0, targetCrystals);
         SetTime(startSeconds);

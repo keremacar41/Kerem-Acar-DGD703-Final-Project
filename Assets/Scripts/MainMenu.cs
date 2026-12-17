@@ -6,7 +6,7 @@ using UnityEditor;
 #endif
 
 /// <summary>
-/// Controls the Main Menu intro animation, button actions, best score display, and ESC closing of Settings.
+/// Controls the Main Menu intro animation, 1000-level selector, button actions, and ESC closing of Settings.
 /// </summary>
 public class MainMenu : MonoBehaviour
 {
@@ -15,26 +15,84 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private RectTransform[] menuButtons;
     [SerializeField] private PanelAnimator settingsPanel;
     [SerializeField] private TMP_Text bestScoreText;
+    [SerializeField] private TMP_Text levelTitleText;
     [SerializeField] private float buttonIntroOffsetY = -80f;
     [SerializeField] private float buttonIntroDuration = 0.45f;
     [SerializeField] private float buttonStagger = 0.1f;
 
+    private int selectedLevel = 1;
+
     private void Start()
     {
-        int best = PlayerPrefs.GetInt(PrefBestScore, 0);
-        if (bestScoreText != null)
-        {
-            bestScoreText.text = $"Best: {best}";
-        }
-
+        selectedLevel = LevelProgression.GetCurrentLevel();
+        RefreshLevelAndScoreText(false);
         PlayButtonIntro();
+    }
+
+    private void OnDestroy()
+    {
+        if (levelTitleText != null) levelTitleText.transform.DOKill();
     }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape) && settingsPanel != null && settingsPanel.IsOpen)
+        if (settingsPanel != null && settingsPanel.IsOpen)
         {
-            settingsPanel.Hide();
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                settingsPanel.Hide();
+            }
+            return;
+        }
+
+        if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))
+        {
+            ChangeLevel(-1);
+        }
+        else if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
+        {
+            ChangeLevel(1);
+        }
+    }
+
+    public void OnPrevLevelClicked() => ChangeLevel(-1);
+    public void OnNextLevelClicked() => ChangeLevel(1);
+    public void OnPrevJumpClicked() => ChangeLevel(-50);
+    public void OnNextJumpClicked() => ChangeLevel(50);
+
+    private void ChangeLevel(int delta)
+    {
+        int next = Mathf.Clamp(selectedLevel + delta, 1, LevelProgression.TotalLevels);
+        if (next == selectedLevel) return;
+
+        selectedLevel = next;
+        LevelProgression.SetCurrentLevel(selectedLevel);
+        RefreshLevelAndScoreText(true);
+    }
+
+    private void RefreshLevelAndScoreText(bool punch)
+    {
+        LevelProgression.LevelData cfg = LevelProgression.Evaluate(selectedLevel);
+        int best = PlayerPrefs.GetInt(PrefBestScore, 0);
+
+        if (levelTitleText != null)
+        {
+            levelTitleText.text = $"LEVEL {selectedLevel} / {LevelProgression.TotalLevels}";
+
+            if (punch)
+            {
+                levelTitleText.transform.DOKill();
+                levelTitleText.transform.localScale = Vector3.one;
+                levelTitleText.transform.DOPunchScale(Vector3.one * 0.14f, 0.25f, 6, 0.7f)
+                    .SetUpdate(true)
+                    .SetLink(levelTitleText.gameObject);
+            }
+        }
+
+        if (bestScoreText != null)
+        {
+            string prefix = cfg.IsRushLevel ? "RUSH (2x) · " : string.Empty;
+            bestScoreText.text = $"{prefix}Goal: {cfg.TargetCrystals} Crystals ({Mathf.RoundToInt(cfg.RoundTime)}s)  ·  Best: {best}";
         }
     }
 
@@ -69,6 +127,7 @@ public class MainMenu : MonoBehaviour
 
     public void OnPlayClicked()
     {
+        LevelProgression.SetCurrentLevel(selectedLevel);
         ScreenFader.LoadScene("Game");
     }
 
