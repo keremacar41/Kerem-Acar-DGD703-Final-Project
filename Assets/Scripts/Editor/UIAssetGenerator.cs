@@ -224,9 +224,10 @@ public static class UIAssetGenerator
     private static void WriteOrbIcon(string path, int size)
     {
         Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-        Color coreDark = new Color32(24, 18, 62, 255);
-        Color rimPink = new Color32(255, 93, 143, 255);
-        Color midViolet = new Color32(120, 42, 130, 255);
+        Color coreDark = new Color32(28, 5, 8, 255);
+        Color midCrimson = new Color32(175, 18, 24, 255);
+        Color dangerRed = new Color32(255, 42, 32, 255);
+        Color hotOrange = new Color32(255, 118, 24, 255);
 
         for (int y = 0; y < size; y++)
         {
@@ -235,20 +236,28 @@ public static class UIAssetGenerator
                 float nx = (x + 0.5f) / size * 2f - 1f;
                 float ny = (y + 0.5f) / size * 2f - 1f;
                 float r = Mathf.Sqrt(nx * nx + ny * ny);
+                float angle = Mathf.Atan2(ny, nx);
 
-                // Soft outer halo + solid orb inside r <= 0.78
-                float solidAlpha = 1f - SmoothStep(0.74f, 0.80f, r);
-                float haloAlpha = (1f - SmoothStep(0.72f, 0.98f, r)) * 0.55f;
+                // 8-point spiky hazard silhouette
+                float spikeWave = Mathf.Pow(Mathf.Abs(Mathf.Cos(angle * 4f)), 1.8f);
+                float bodyRadius = 0.66f + 0.20f * spikeWave;
+
+                float solidAlpha = 1f - SmoothStep(bodyRadius - 0.04f, bodyRadius + 0.03f, r);
+                float haloAlpha = (1f - SmoothStep(bodyRadius - 0.06f, Mathf.Min(0.99f, bodyRadius + 0.16f), r)) * 0.50f;
                 float alpha = Mathf.Max(solidAlpha, haloAlpha);
 
-                Color col = Color.Lerp(coreDark, midViolet, SmoothStep(0.35f, 0.7f, r));
-                float rim = SmoothStep(0.58f, 0.75f, r);
-                col = Color.Lerp(col, rimPink, rim);
+                Color col = Color.Lerp(coreDark, midCrimson, SmoothStep(0.28f, 0.60f, r));
+                float rim = SmoothStep(bodyRadius - 0.18f, bodyRadius - 0.02f, r);
+                col = Color.Lerp(col, dangerRed, rim);
+                float tipGlow = SmoothStep(0.68f, 0.84f, r);
+                col = Color.Lerp(col, hotOrange, tipGlow * 0.75f);
 
-                // Menacing bright pink eye-slit / spark in center
-                float eyeD = Vector2.Distance(new Vector2(nx * 0.8f, ny * 1.4f), Vector2.zero);
-                float eye = 1f - SmoothStep(0.14f, 0.24f, eyeD);
-                col = Color.Lerp(col, rimPink, eye * 0.85f);
+                // Glowing fiery hazard X / cross core so it reads immediately as danger
+                float diag1 = Mathf.Abs(nx - ny) * 0.7071f;
+                float diag2 = Mathf.Abs(nx + ny) * 0.7071f;
+                float crossDist = Mathf.Min(diag1, diag2);
+                float crossMask = (1f - SmoothStep(0.055f, 0.095f, crossDist)) * (1f - SmoothStep(0.30f, 0.36f, r));
+                col = Color.Lerp(col, hotOrange, crossMask * 0.95f);
 
                 tex.SetPixel(x, y, new Color(col.r, col.g, col.b, alpha));
             }
@@ -286,9 +295,9 @@ public static class UIAssetGenerator
         Vector2 center = new Vector2(width * 0.5f, height * 0.5f);
         Vector2 half = new Vector2(width * 0.5f - 4f, height * 0.5f - 4f);
 
-        Color gold = new Color32(255, 201, 74, 255);
-        Color lightGold = new Color32(255, 232, 150, 255);
-        Color darkGold = new Color32(204, 138, 28, 255);
+        Color cyanBody = new Color32(34, 211, 238, 255);
+        Color lightAqua = new Color32(165, 243, 252, 255);
+        Color deepTeal = new Color32(3, 105, 161, 255);
 
         for (int y = 0; y < height; y++)
         {
@@ -299,7 +308,7 @@ public static class UIAssetGenerator
                 float alpha = AlphaFromSdf(dist);
 
                 float ny = p.y / half.y;
-                Color col = ny > 0.35f ? lightGold : (ny < -0.45f ? darkGold : gold);
+                Color col = ny > 0.35f ? lightAqua : (ny < -0.45f ? deepTeal : cyanBody);
 
                 // Subtle curved inner dish highlight along top center
                 if (ny > 0.48f && Mathf.Abs(p.x) < half.x * 0.78f)

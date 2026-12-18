@@ -183,8 +183,13 @@ public static class SceneBuilder
         barOutline.effectColor = UIPrefabBuilder.CrystalPurple;
         barOutline.effectDistance = new Vector2(2f, -2f);
 
-        Image barFill = UIPrefabBuilder.CreateUIImage("BarFill", loadingBar, fillSprite, UIPrefabBuilder.StarGold, Image.Type.Filled);
-        UIPrefabBuilder.StretchRect(barFill.rectTransform, 6f);
+        Image barMaskImg = UIPrefabBuilder.CreateUIImage("BarMask", loadingBar, panelSprite, Color.white, Image.Type.Sliced);
+        UIPrefabBuilder.StretchRect(barMaskImg.rectTransform, 5f);
+        Mask barMask = barMaskImg.gameObject.AddComponent<Mask>();
+        barMask.showMaskGraphic = false;
+
+        Image barFill = UIPrefabBuilder.CreateUIImage("BarFill", barMaskImg.transform, fillSprite, UIPrefabBuilder.StarGold, Image.Type.Filled);
+        UIPrefabBuilder.StretchRect(barFill.rectTransform, 0f);
         barFill.fillMethod = Image.FillMethod.Horizontal;
         barFill.fillOrigin = (int)Image.OriginHorizontal.Left;
         barFill.fillAmount = 0f;
@@ -427,20 +432,20 @@ public static class SceneBuilder
         scoreGroup.anchorMin = new Vector2(1f, 1f);
         scoreGroup.anchorMax = new Vector2(1f, 1f);
         scoreGroup.pivot = new Vector2(1f, 0.5f);
-        scoreGroup.sizeDelta = new Vector2(360f, 120f);
-        scoreGroup.anchoredPosition = new Vector2(-190f, -75f);
+        scoreGroup.sizeDelta = new Vector2(300f, 120f);
+        scoreGroup.anchoredPosition = new Vector2(-175f, -75f);
 
         Image hudCrystal = UIPrefabBuilder.CreateUIImage("CrystalCounterIcon", scoreGroup, crystalSprite, Color.white);
-        hudCrystal.rectTransform.sizeDelta = new Vector2(56f, 56f);
-        hudCrystal.rectTransform.anchoredPosition = new Vector2(-190f, 18f);
+        hudCrystal.rectTransform.sizeDelta = new Vector2(54f, 54f);
+        hudCrystal.rectTransform.anchoredPosition = new Vector2(-95f, 18f);
 
-        TextMeshProUGUI crystalsText = UIPrefabBuilder.CreateTMPText("CrystalsText", scoreGroup, "0 / 8", lilita, 56f, UIPrefabBuilder.StarGold, TextAlignmentOptions.Right);
-        crystalsText.rectTransform.sizeDelta = new Vector2(220f, 68f);
-        crystalsText.rectTransform.anchoredPosition = new Vector2(-10f, 18f);
+        TextMeshProUGUI crystalsText = UIPrefabBuilder.CreateTMPText("CrystalsText", scoreGroup, "0 / 8", lilita, 56f, UIPrefabBuilder.StarGold, TextAlignmentOptions.Left);
+        crystalsText.rectTransform.sizeDelta = new Vector2(180f, 68f);
+        crystalsText.rectTransform.anchoredPosition = new Vector2(32f, 18f);
 
-        TextMeshProUGUI scoreText = UIPrefabBuilder.CreateTMPText("ScoreText", scoreGroup, "Score 0", nunito, 32f, UIPrefabBuilder.MoonWhite, TextAlignmentOptions.Right);
-        scoreText.rectTransform.sizeDelta = new Vector2(280f, 44f);
-        scoreText.rectTransform.anchoredPosition = new Vector2(-10f, -34f);
+        TextMeshProUGUI scoreText = UIPrefabBuilder.CreateTMPText("ScoreText", scoreGroup, "Score 0", nunito, 32f, UIPrefabBuilder.MoonWhite, TextAlignmentOptions.Left);
+        scoreText.rectTransform.sizeDelta = new Vector2(200f, 44f);
+        scoreText.rectTransform.anchoredPosition = new Vector2(42f, -34f);
 
         // Pause Button (top-right)
         GameObject pauseBtnObj = (GameObject)PrefabUtility.InstantiatePrefab(styledButtonPrefab, hudRt);

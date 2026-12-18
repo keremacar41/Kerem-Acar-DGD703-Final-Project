@@ -80,11 +80,14 @@ Status: Planned / Wireframed / In Unity / Done
 | 12 | Scene transitions | Black screen fade | LoadScene | DOTween.To alpha | Done |
 
 ## 9. Playtest
-(Filled in class on 17 December.)
-- Tester: [name]
-- What confused them:
-- What they liked:
+- Tester: Classmate (in-class playtest on 17 December)
+- What confused them: The hazard orb was pinkish so it did not look dangerous, the player catcher and score counter shared the same yellow color, the crystal icon was too far from the counter number, and the splash loading bar had square corners sticking outside its rounded frame while filling.
+- What they liked: The bouncy DOTween button animations, smooth scene fades, sound effects, and the 1000-level progression selector.
 - What I changed after the test:
+  - Changed the hazard orb color and silhouette to a fiery crimson/orange spiky hazard with an X core so it clearly reads as dangerous.
+  - Separated the player catcher color (bright cyan `#22D3EE`) from the gold score/crystal counter (`#FFC94A`).
+  - Moved the crystal icon right next to the crystal counter number in the HUD.
+  - Added a rounded UI Mask inside the splash loading bar so the fill stays cleanly inside the pill border without overflowing.
 
 ## 10. AI Use
 - Antigravity / Gemini: help with C# scripts, DOTween UI animations, and simple procedural UI/audio assets.

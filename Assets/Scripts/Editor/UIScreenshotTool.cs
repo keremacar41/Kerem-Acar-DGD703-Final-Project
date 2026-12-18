@@ -15,7 +15,21 @@ public static class UIScreenshotTool
     {
         Directory.CreateDirectory(OutputDir);
 
-        CaptureSceneView("Assets/Scenes/Splash.unity", "Splash_Screen.png", null);
+        CaptureSceneView("Assets/Scenes/Splash.unity", "Splash_Screen.png", () =>
+        {
+            GameObject fillObj = GameObject.Find("Canvas/LoadingBar/BarMask/BarFill");
+            if (fillObj != null)
+            {
+                UnityEngine.UI.Image fillImg = fillObj.GetComponent<UnityEngine.UI.Image>();
+                if (fillImg != null) fillImg.fillAmount = 0.65f;
+            }
+            GameObject txtObj = GameObject.Find("Canvas/LoadingText");
+            if (txtObj != null)
+            {
+                TMPro.TMP_Text tmp = txtObj.GetComponent<TMPro.TMP_Text>();
+                if (tmp != null) tmp.text = "Loading 65%";
+            }
+        });
         CaptureSceneView("Assets/Scenes/MainMenu.unity", "MainMenu_Screen.png", null);
         CaptureSceneView("Assets/Scenes/MainMenu.unity", "Settings_Screen.png", () => ShowPanel("Canvas/SettingsPanel"));
         CaptureSceneView("Assets/Scenes/Game.unity", "GameHUD_Screen.png", null);
